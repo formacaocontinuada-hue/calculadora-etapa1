@@ -1,6 +1,6 @@
 # Calculadora da Etapa I
 
-O professor escolhe o seu grupo, digita as horas dos certificados da Etapa I e vê o percentual da formação do grupo, conforme a Instrução Normativa nº 005/2026/SEMEC (Art. 5º) e a Complementar nº 04/2026/SEMEC, com as faixas do Art. 13.
+O professor escolhe o seu grupo, digita as horas dos certificados da Etapa I e vê o percentual da formação do grupo, conforme a Instrução Normativa nº 004/2026/SEMEC (Art. 5º) e a Complementar nº 04/2026/SEMEC, com as faixas do Art. 13.
 
 **Abrir:** https://formacaocontinuada-hue.github.io/calculadora-etapa1/
 

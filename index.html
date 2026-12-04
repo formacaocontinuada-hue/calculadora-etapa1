@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Calcule o percentual da sua formação na Etapa I, conforme a IN 005/2026/SEMEC.">
+<meta name="description" content="Calcule o percentual da sua formação na Etapa I, conforme a IN 004/2026/SEMEC.">
 <meta name="theme-color" content="#0b3f91">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -161,7 +161,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
     <div>
       <p class="marca">SEMEC · Formação Continuada 2026</p>
       <h1>Calculadora da Etapa I</h1>
-      <p class="sub">Calcule o percentual da sua formação na Etapa I, conforme a IN 005/2026/SEMEC.</p>
+      <p class="sub">Calcule o percentual da sua formação na Etapa I, conforme a IN 004/2026/SEMEC.</p>
     </div>
   </div>
 </header>
@@ -207,7 +207,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
       </section>
 
       <section class="card faixas" aria-labelledby="t4">
-        <div class="card-topo"><h2 id="t4">Faixas da IN 005/2026 (Art. 13)</h2></div>
+        <div class="card-topo"><h2 id="t4">Faixas da IN 004/2026 (Art. 13)</h2></div>
         <div class="card-corpo">
           <ul>
             <li class="baixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Abaixo de 60%</li>
@@ -233,11 +233,11 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
   </div>
 </main>
 
-<footer>Cargas horárias conforme a IN nº 005/2026/SEMEC (Art. 5º) e a IN Complementar nº 04/2026/SEMEC · SEMEC Tangará da Serra</footer>
+<footer>Cargas horárias conforme a IN nº 004/2026/SEMEC (Art. 5º), a IN Complementar nº 04/2026/SEMEC e a Errata à IN nº 004/2026 de 02/11/2026 (Anos Iniciais) · SEMEC Tangará da Serra</footer>
 
 <script>
 /*
- * TABELA DOS GRUPOS — ao pé da letra da IN 005/2026/SEMEC, Art. 5º, Etapa I (Lucimar, 24/11/2026), com a Complementar 04/2026
+ * TABELA DOS GRUPOS — ao pé da letra da IN 004/2026/SEMEC, Art. 5º, Etapa I (Lucimar, 24/11/2026), com a Complementar 04/2026
  * (NeuroSaber Pré I e II 48 h -> 30 h; ProLEEI 130 h -> 126 h).
  * Para mudar uma carga, mude só aqui: "total" é o 100% do grupo e cada item é
  * [nome, horas previstas, observação opcional].
@@ -249,13 +249,15 @@ const GRUPOS = [
     ['NeuroSaber', 30], ['BNCC da Computação', 20], ['Plataforma AVAMEC e/ou Nova Escola', 32, 'curso da lista enviada pela coordenação da etapa'] ] },
   { id: 'bercario', nome: 'Educação Infantil – Berçário, Maternal I e Maternal II', total: 100, itens: [
     ['BNCC da Computação', 20], ['Lei Lucas', 4], ['Mais Infância', 32], ['Plataforma AVAMEC e/ou Nova Escola', 44, 'curso da lista enviada pela coordenação da etapa'] ] },
-  { id: 'ai12', nome: 'Anos Iniciais – 1º e 2º ano', total: 230, itens: [
-    ['Alfabetiza MT (1º e 2º anos)', 100], ['Ensino da Matemática – UNEMAT', 130] ] },
-  { id: 'ai34', nome: 'Anos Iniciais – 3º e 4º ano', total: 194, itens: [
-    ['Recomposição de Aprendizagem – Alfabetiza MT', 64], ['Ensino da Matemática – UNEMAT', 130] ] },
-  // 5º ano: total de 80 h, como no Art. 5º ("Professores do 5º ano poderão ter um total de 80h"; Lucimar, 24/11/2026).
-  { id: 'ai5', nome: 'Anos Iniciais – 5º ano', total: 80, itens: [
-    ['Recomposição de Aprendizagem – Alfabetiza MT', 64], ['Tecnologias na Educação – SEMEC/SEBRAE', 16] ] },
+  // Anos Iniciais: Errata da SEMEC (02/11/2026), item 2 – Ensino Fundamental – Anos Iniciais (04/12/2026).
+  { id: 'ai12', nome: 'Anos Iniciais – 1º e 2º ano', total: 180, itens: [
+    ['Alfabetiza MT (1º e 2º anos)', 100], ['Ensino da Matemática – UNEMAT', 80] ] },
+  { id: 'ai34', nome: 'Anos Iniciais – 3º e 4º ano', total: 144, itens: [
+    ['Recomposição de Aprendizagem – Alfabetiza MT (3º e 4º anos)', 64], ['Ensino da Matemática – UNEMAT', 80] ] },
+  // 5º ano: os Encontros de Formação em Rede fazem parte da carga (20 h); o que passar vira hora complementar.
+  { id: 'ai5', nome: 'Anos Iniciais – 5º ano', total: 84, servicoNoGrupo: true, itens: [
+    ['Recomposição de Aprendizagem – Alfabetiza MT', 64],
+    ['Encontros de Formação em Rede (SEMEC)', 20, 'veja o certificado da Formação em Rede'] ] },
   { id: 'af', nome: 'Anos Finais – Língua Portuguesa, Matemática, Geografia/História, Educação Física ou Arte', total: 100, nota: 'Os cursos on-line completam a carga mínima de 100 h.', itens: [
     ['Formação do seu componente – SEMEC/SEBRAE', 24],
     ['Cursos on-line em plataformas autorizadas', 76, 'AVAMEC, PlaforEdu, Plataforma Aprenda, Brasil EAD'] ] },
@@ -277,7 +279,7 @@ const GRUPOS = [
 
 /*
  * HORAS COMPLEMENTARES (decisão da SEMEC, 24/11/2026):
- * - O 100% do grupo é a carga da IN 005/2026 (com a Complementar 04).
+ * - O 100% do grupo é a carga da IN 004/2026 (com a Complementar 04).
  * - Cada formação da IN conta até a carga prevista. O que passar dela vira hora complementar.
  * - A Formação em Serviço (encontros da Formação em Rede, SEMEC) é toda hora complementar.
  * - As horas complementares completam o que faltou para chegar ao 100% do grupo (nunca passam de 100%).
@@ -300,7 +302,8 @@ $('grupo').insertAdjacentHTML('beforeend', GRUPOS.map(g => '<option value="' + g
 
 // A Formação em Serviço (encontros da Formação em Rede, SEMEC) entra em todos os grupos,
 // menos na Gestão, onde ela já é a "Formação SEMEC (gestores)".
-function itensDo(g) { return g.semServico ? g.itens : [FORMACAO_SERVICO].concat(g.itens, campoDo(g)); }
+// No 5º ano (Errata de 02/11/2026) os encontros da Formação em Rede já são um item do grupo (20 h).
+function itensDo(g) { return g.semServico ? g.itens : (g.servicoNoGrupo ? [] : [FORMACAO_SERVICO]).concat(g.itens, campoDo(g)); }
 
 function desenharItens() {
   if (!grupo) {
@@ -363,7 +366,7 @@ function calcular() {
   $('resumo').value = 'Etapa I 2026 — ' + grupo.nome + '\n' + (linhas.length ? linhas.join('\n') : '- nenhuma hora informada') +
     '\nFormações da IN: ' + fmt(daIN) + ' h · Horas complementares: ' + fmt(compl) + ' h (usadas ' + fmt(usadas) + ' h)' +
     '\nTotal considerado: ' + fmt(considerado) + ' h de ' + total + ' h\nPercentual da Etapa I: ' + pct + '%' +
-    '\n(Simulação pela IN 005/2026/SEMEC; na contagem de pontos valem os certificados.)';
+    '\n(Simulação pela IN 004/2026/SEMEC; na contagem de pontos valem os certificados.)';
   $('copiado').textContent = '';
 }
 
