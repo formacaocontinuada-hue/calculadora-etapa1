@@ -172,11 +172,12 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
 
 <main>
   <section class="atualizacao" aria-label="Atualização">
-    <p><strong>Atualizado em 04/12/2026:</strong> cargas horárias dos Anos Iniciais conforme a Errata à IN nº 004/2026/SEMEC (02/11/2026).</p>
+    <p><strong>Atualizado em 04/12/2026:</strong> cargas horárias dos Anos Iniciais e da Educação Especial conforme a Errata à IN nº 004/2026/SEMEC, de 04/12/2026.</p>
     <ul>
       <li><b>1º e 2º ano: 180 h</b> — Alfabetiza MT 100 h + Ensino da Matemática (UNEMAT) 80 h</li>
       <li><b>3º e 4º ano: 144 h</b> — Recomposição de Aprendizagem (Alfabetiza MT) 64 h + Ensino da Matemática (UNEMAT) 80 h</li>
       <li><b>5º ano: 84 h</b> — Recomposição de Aprendizagem (Alfabetiza MT) 64 h + Encontros de Formação em Rede 20 h</li>
+      <li><b>Educação Especial: 140 h</b> — Programa Escola Inclusiva (NeuroSaber) 60 h, professores da Sala Multifuncional + Formação de Professores que Ensinam Matemática 80 h, quem está inscrito nela. As duas formações agora ficam num grupo só.</li>
     </ul>
     <p style="margin:6px 0 0">Os demais grupos continuam como antes.</p>
   </section>
@@ -246,7 +247,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
   </div>
 </main>
 
-<footer>Cargas horárias conforme a IN nº 004/2026/SEMEC (Art. 5º), a IN Complementar nº 04/2026/SEMEC e a Errata à IN nº 004/2026 de 02/11/2026 (Anos Iniciais) · Atualizado em 04/12/2026 · SEMEC Tangará da Serra</footer>
+<footer>Cargas horárias conforme a IN nº 004/2026/SEMEC (Art. 5º), a IN Complementar nº 04/2026/SEMEC e a Errata à IN nº 004/2026, de 04/12/2026 (Anos Iniciais e Educação Especial) · Atualizado em 04/12/2026 · SEMEC Tangará da Serra</footer>
 
 <script>
 /*
@@ -262,7 +263,7 @@ const GRUPOS = [
     ['NeuroSaber', 30], ['BNCC da Computação', 20], ['Plataforma AVAMEC e/ou Nova Escola', 32, 'curso da lista enviada pela coordenação da etapa'] ] },
   { id: 'bercario', nome: 'Educação Infantil – Berçário, Maternal I e Maternal II', total: 100, itens: [
     ['BNCC da Computação', 20], ['Lei Lucas', 4], ['Mais Infância', 32], ['Plataforma AVAMEC e/ou Nova Escola', 44, 'curso da lista enviada pela coordenação da etapa'] ] },
-  // Anos Iniciais: Errata da SEMEC (02/11/2026), item 2 – Ensino Fundamental – Anos Iniciais (04/12/2026).
+  // Anos Iniciais: Errata à IN 004/2026 (04/12/2026), Art. 1º – item 2, Ensino Fundamental – Anos Iniciais.
   { id: 'ai12', nome: 'Anos Iniciais – 1º e 2º ano', total: 180, itens: [
     ['Alfabetiza MT (1º e 2º anos)', 100], ['Ensino da Matemática – UNEMAT', 80] ] },
   { id: 'ai34', nome: 'Anos Iniciais – 3º e 4º ano', total: 144, itens: [
@@ -280,10 +281,10 @@ const GRUPOS = [
   { id: 'af_ing', nome: 'Anos Finais – Língua Inglesa', total: 100, nota: 'Os cursos on-line completam a carga mínima de 100 h.', itens: [
     ['Língua Inglesa – SEMEC/SEBRAE', 24], ['Formação Material Estruturado', 32],
     ['Cursos on-line em plataformas autorizadas', 44, 'AVAMEC, PlaforEdu, Plataforma Aprenda, Brasil EAD'] ] },
-  { id: 'esp_sala', nome: 'Educação Especial – Sala Multifuncional', total: 60, itens: [
-    ['Programa Escola Inclusiva – NeuroSaber', 60] ] },
-  { id: 'esp_mat', nome: 'Educação Especial – Professores que Ensinam Matemática', total: 120, itens: [
-    ['Formação de Professores que Ensinam Matemática', 120] ] },
+  // Educação Especial: Errata à IN 004/2026 (04/12/2026), Art. 2º – item 4. Um grupo só, com as duas formações (140 h).
+  { id: 'esp', nome: 'Educação Especial', total: 140, itens: [
+    ['Programa Escola Inclusiva – NeuroSaber', 60, 'professores da Sala Multifuncional'],
+    ['Formação de Professores que Ensinam Matemática', 80, 'quem está inscrito nesta formação'] ] },
   { id: 'indigena', nome: 'Educação Escolar Indígena – Pré I e Pré II', total: 126, nota: 'A IN também prevê a formação da equipe de coordenação indígena da SEMEC, sem carga horária definida.', itens: [
     ['ProLEEI', 126] ] },
   { id: 'gestao', nome: 'Gestão escolar – diretor(a) e coordenador(a)', total: 84, semServico: true, itens: [
@@ -315,7 +316,7 @@ $('grupo').insertAdjacentHTML('beforeend', GRUPOS.map(g => '<option value="' + g
 
 // A Formação em Serviço (encontros da Formação em Rede, SEMEC) entra em todos os grupos,
 // menos na Gestão, onde ela já é a "Formação SEMEC (gestores)".
-// No 5º ano (Errata de 02/11/2026) os encontros da Formação em Rede já são um item do grupo (20 h).
+// No 5º ano (Errata de 04/12/2026) os encontros da Formação em Rede já são um item do grupo (20 h).
 function itensDo(g) { return g.semServico ? g.itens : (g.servicoNoGrupo ? [] : [FORMACAO_SERVICO]).concat(g.itens, campoDo(g)); }
 
 function desenharItens() {
