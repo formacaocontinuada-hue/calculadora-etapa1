@@ -1,7 +1,7 @@
 {
   "name": "Calculadora da Etapa I",
   "short_name": "Etapa I",
-  "description": "Calcule o percentual da sua formação na Etapa I, conforme a IN 005/2026/SEMEC.",
+  "description": "Calcule o percentual da sua formação na Etapa I, conforme a IN 004/2026/SEMEC.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
