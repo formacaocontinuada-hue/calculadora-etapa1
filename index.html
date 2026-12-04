@@ -82,6 +82,10 @@ select, input[type="number"] { width: 100%; min-height: 48px; border: 1.5px soli
 select:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .ref { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--blue-soft); color: var(--navy); font-weight: 800; font-variant-numeric: tabular-nums; }
 .nota { margin: 0; color: var(--muted); font-size: .9rem; }
+.atualizacao { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 12px; background: var(--surface); font-size: .92rem; }
+.atualizacao p { margin: 0 0 6px; }
+.atualizacao ul { margin: 0; padding-left: 1.2em; }
+.atualizacao li { margin: 2px 0; }
 .vazio { margin: 0; padding: 14px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; }
 
 .itens { display: grid; gap: 10px; }
@@ -167,6 +171,15 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
 </header>
 
 <main>
+  <section class="atualizacao" aria-label="Atualização">
+    <p><strong>Atualizado em 04/12/2026:</strong> cargas horárias dos Anos Iniciais conforme a Errata à IN nº 004/2026/SEMEC (02/11/2026).</p>
+    <ul>
+      <li><b>1º e 2º ano: 180 h</b> — Alfabetiza MT 100 h + Ensino da Matemática (UNEMAT) 80 h</li>
+      <li><b>3º e 4º ano: 144 h</b> — Recomposição de Aprendizagem (Alfabetiza MT) 64 h + Ensino da Matemática (UNEMAT) 80 h</li>
+      <li><b>5º ano: 84 h</b> — Recomposição de Aprendizagem (Alfabetiza MT) 64 h + Encontros de Formação em Rede 20 h</li>
+    </ul>
+    <p style="margin:6px 0 0">Os demais grupos continuam como antes.</p>
+  </section>
   <div class="grade">
     <div class="coluna">
       <section class="card" aria-labelledby="t1">
@@ -233,7 +246,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
   </div>
 </main>
 
-<footer>Cargas horárias conforme a IN nº 004/2026/SEMEC (Art. 5º), a IN Complementar nº 04/2026/SEMEC e a Errata à IN nº 004/2026 de 02/11/2026 (Anos Iniciais) · SEMEC Tangará da Serra</footer>
+<footer>Cargas horárias conforme a IN nº 004/2026/SEMEC (Art. 5º), a IN Complementar nº 04/2026/SEMEC e a Errata à IN nº 004/2026 de 02/11/2026 (Anos Iniciais) · Atualizado em 04/12/2026 · SEMEC Tangará da Serra</footer>
 
 <script>
 /*
