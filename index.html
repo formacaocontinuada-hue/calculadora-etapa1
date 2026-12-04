@@ -393,15 +393,16 @@ $('copiar').addEventListener('click', () => {
   else mostrar();
 });
 
-/* Caminho de volta: o Portal manda ?de=escola|semec|formador e o botão volta para a mesma área. */
+/* Caminho de volta: quem abre manda ?de=escola|semec|formador (Portal), area-escola|area-formador (áreas novas) ou professor (perfil do professor) e o botão volta para o mesmo lugar. */
 (function () {
-  const AREAS = { escola: ['escola.html', 'Área da Escola'], semec: ['semec.html', 'Área da SEMEC'], formador: ['formador.html', 'Área do Formador'] };
+  const AREAS = { escola: ['portalsemec_tgamt/escola.html', 'Área da Escola'], semec: ['portalsemec_tgamt/semec.html', 'Área da SEMEC'], formador: ['portalsemec_tgamt/formador.html', 'Área do Formador'],
+    'area-escola': ['area-da-escola/', 'Área da Escola'], 'area-formador': ['area-do-formador/', 'Área do Formador'], professor: ['quadro-de-servidores/', 'Meu perfil formativo'] };
   let de = '';
   try { de = new URLSearchParams(location.search).get('de') || ''; } catch (e) {}
   const a = AREAS[de];
   if (!a) return;
-  document.getElementById('voltaPortal').href = 'https://formacaocontinuada-hue.github.io/portalsemec_tgamt/' + a[0];
-  document.getElementById('voltaTexto').textContent = 'Voltar para a ' + a[1];
+  document.getElementById('voltaPortal').href = 'https://formacaocontinuada-hue.github.io/' + a[0];
+  document.getElementById('voltaTexto').textContent = (a[1] === 'Meu perfil formativo' ? 'Voltar para o ' : 'Voltar para a ') + a[1];
 })();
 
 if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
