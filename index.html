@@ -172,7 +172,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
 
 <main>
   <section class="atualizacao" aria-label="Atualização">
-    <p><strong>Atualizado em 04/12/2026:</strong> cargas horárias dos Anos Iniciais e da Educação Especial conforme a Errata à IN nº 004/2026/SEMEC, de 04/12/2026.</p>
+    <p><strong>Atualizado em 07/12/2026:</strong> cargas horárias dos Anos Iniciais e da Educação Especial conforme a Errata à IN nº 004/2026/SEMEC, de 04/12/2026.</p>
     <ul>
       <li><b>1º e 2º ano: 180 h</b> — Alfabetiza MT 100 h + Ensino da Matemática (UNEMAT) 80 h</li>
       <li><b>3º e 4º ano: 144 h</b> — Recomposição de Aprendizagem (Alfabetiza MT) 64 h + Ensino da Matemática (UNEMAT) 80 h</li>
@@ -198,7 +198,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
       <section class="card" aria-labelledby="t2">
         <div class="card-topo"><span class="num">2</span><h2 id="t2">Horas dos seus certificados da Etapa I</h2></div>
         <div class="card-corpo">
-          <p class="nota">Digite as horas como estão nos seus certificados. Cada formação conta até a carga prevista; o que passar dela e as horas da Formação em Serviço são <b>horas complementares</b>, que completam o que faltar para o 100% do seu grupo.</p>
+          <p class="nota">Digite as horas como estão nos seus certificados. Cada formação conta até a carga prevista. As horas da Formação em Serviço e o que passar da carga prevista de cada formação completam o que faltar para o 100% do seu grupo.</p>
           <div class="itens" id="itens"><p class="vazio">Escolha o seu grupo para ver as formações da sua Etapa I.</p></div>
         </div>
       </section>
@@ -236,7 +236,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
   <section class="card servico" aria-labelledby="t5">
     <div class="card-topo"><h2 id="t5">Todas as suas horas de formação contam</h2></div>
     <div class="card-corpo">
-      <p>As horas dos encontros da Formação em Serviço e as horas que passam da carga prevista de cada formação entram no cálculo como <strong>horas complementares</strong>.</p>
+      <p>As horas dos encontros da Formação em Serviço e as horas que passam da carga prevista de cada formação também entram no cálculo.</p>
       <p>Elas se somam às demais horas da Etapa I e completam o que faltar para chegar a 100% da carga do seu grupo. Assim, a sua participação nos encontros da SEMEC é aproveitada no seu percentual.</p>
     </div>
   </section>
@@ -247,7 +247,7 @@ footer { background: var(--navy); color: #dce8fb; text-align: center; font-size:
   </div>
 </main>
 
-<footer>Cargas horárias conforme a IN nº 004/2026/SEMEC (Art. 5º), a IN Complementar nº 04/2026/SEMEC e a Errata à IN nº 004/2026, de 04/12/2026 (Anos Iniciais e Educação Especial) · Atualizado em 04/12/2026 · SEMEC Tangará da Serra</footer>
+<footer>Cargas horárias conforme a IN nº 004/2026/SEMEC (Art. 5º), a IN Complementar nº 04/2026/SEMEC e a Errata à IN nº 004/2026, de 04/12/2026 (Anos Iniciais e Educação Especial) · Atualizado em 07/12/2026 · SEMEC Tangará da Serra</footer>
 
 <script>
 /*
@@ -268,7 +268,7 @@ const GRUPOS = [
     ['Alfabetiza MT (1º e 2º anos)', 100], ['Ensino da Matemática – UNEMAT', 80] ] },
   { id: 'ai34', nome: 'Anos Iniciais – 3º e 4º ano', total: 144, itens: [
     ['Recomposição de Aprendizagem – Alfabetiza MT (3º e 4º anos)', 64], ['Ensino da Matemática – UNEMAT', 80] ] },
-  // 5º ano: os Encontros de Formação em Rede fazem parte da carga (20 h); o que passar vira hora complementar.
+  // 5º ano: os Encontros de Formação em Rede fazem parte da carga (20 h); o que passar completa a carga do grupo.
   { id: 'ai5', nome: 'Anos Iniciais – 5º ano', total: 84, servicoNoGrupo: true, itens: [
     ['Recomposição de Aprendizagem – Alfabetiza MT', 64],
     ['Encontros de Formação em Rede (SEMEC)', 20, 'veja o certificado da Formação em Rede'] ] },
@@ -292,11 +292,11 @@ const GRUPOS = [
 ];
 
 /*
- * HORAS COMPLEMENTARES (decisão da SEMEC, 24/11/2026):
+ * HORAS ALÉM DA CARGA PREVISTA (decisão da SEMEC, 24/11/2026):
  * - O 100% do grupo é a carga da IN 004/2026 (com a Complementar 04).
- * - Cada formação da IN conta até a carga prevista. O que passar dela vira hora complementar.
- * - A Formação em Serviço (encontros da Formação em Rede, SEMEC) é toda hora complementar.
- * - As horas complementares completam o que faltou para chegar ao 100% do grupo (nunca passam de 100%).
+ * - Cada formação da IN conta até a carga prevista.
+ * - O que passar dela e a Formação em Serviço (encontros da Formação em Rede, SEMEC)
+ *   completam o que faltou para chegar ao 100% do grupo (nunca passam de 100%).
  * Na Gestão escolar a Formação em Serviço já é a "Formação SEMEC (gestores)".
  */
 const FORMACAO_SERVICO = ['Formação em Serviço – Formação em Rede (SEMEC)', null, 'encontros de formação da SEMEC; veja o certificado da Formação em Rede'];
@@ -350,15 +350,15 @@ function calcular() {
   const linhas = [], total = totalDo(grupo);
   itensDo(grupo).forEach((it, i) => {
     const v = Math.max(0, Number(String($('h' + i).value).replace(',', '.')) || 0);
-    const complementar = it[1] === null;
-    const dentro = complementar ? 0 : Math.min(v, it[1]);
+    const semCarga = it[1] === null;
+    const dentro = semCarga ? 0 : Math.min(v, it[1]);
     const excede = v - dentro;
     daIN += dentro; compl += excede;
-    $('item' + i).classList.toggle('passou', excede > 0 && !complementar);
-    $('obs' + i).textContent = complementar ? 'conta como hora complementar · ' + it[2]
-      : (excede > 0 ? fmt(excede) + ' h passam da carga prevista (' + it[1] + ' h) e viram horas complementares'
+    $('item' + i).classList.toggle('passou', excede > 0 && !semCarga);
+    $('obs' + i).textContent = semCarga ? 'completa a carga do grupo · ' + it[2]
+      : (excede > 0 ? fmt(excede) + ' h passam da carga prevista (' + it[1] + ' h) e completam a carga do grupo'
       : 'prevista: ' + it[1] + ' h' + (it[2] ? ' · ' + it[2] : ''));
-    if (v > 0) linhas.push('- ' + it[0] + ': ' + fmt(v) + ' h' + (complementar ? ' (complementar)' : (excede > 0 ? ' (' + fmt(excede) + ' h complementares)' : '')));
+    if (v > 0) linhas.push('- ' + it[0] + ': ' + fmt(v) + ' h' + (semCarga ? '' : (excede > 0 ? ' (' + fmt(excede) + ' h além da carga prevista)' : '')));
   });
   const falta = Math.max(0, total - daIN);
   const usadas = Math.min(compl, falta);
@@ -367,7 +367,7 @@ function calcular() {
   const pct = Math.min(100, Math.floor(considerado / total * 100));
   $('pct').textContent = pct + '%';
   $('horas').textContent = fmt(considerado) + ' h de ' + total + ' h';
-  $('detalhe').innerHTML = 'Formações da IN: <b>' + fmt(daIN) + ' h</b><br>Horas complementares: <b>' + fmt(compl) + ' h</b>' +
+  $('detalhe').innerHTML = 'Formações da IN: <b>' + fmt(daIN) + ' h</b><br>Formação em Serviço e horas além da prevista: <b>' + fmt(compl) + ' h</b>' +
     (compl > 0 ? ' (usadas ' + fmt(usadas) + ' h)' : '');
   $('detalhe').hidden = !conta;
   $('barra').style.width = pct + '%';
@@ -378,7 +378,7 @@ function calcular() {
   else { f.className = 'faixa baixa'; f.textContent = 'Abaixo de 60%'; }
   $('copiar').disabled = !conta;
   $('resumo').value = 'Etapa I 2026 — ' + grupo.nome + '\n' + (linhas.length ? linhas.join('\n') : '- nenhuma hora informada') +
-    '\nFormações da IN: ' + fmt(daIN) + ' h · Horas complementares: ' + fmt(compl) + ' h (usadas ' + fmt(usadas) + ' h)' +
+    '\nFormações da IN: ' + fmt(daIN) + ' h · Formação em Serviço e horas além da prevista: ' + fmt(compl) + ' h (usadas ' + fmt(usadas) + ' h)' +
     '\nTotal considerado: ' + fmt(considerado) + ' h de ' + total + ' h\nPercentual da Etapa I: ' + pct + '%' +
     '\n(Simulação pela IN 004/2026/SEMEC; na contagem de pontos valem os certificados.)';
   $('copiado').textContent = '';
